@@ -1,0 +1,6 @@
+torch>=1.7.0
+torchvision>=0.8.1
+numpy>=1.19.2
+matplotlib>=3.3.2
+gradio>=3.0.0
+pillow>=8.0.0

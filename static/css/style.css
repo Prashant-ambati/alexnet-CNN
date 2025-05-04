@@ -1,0 +1,62 @@
+/* Custom styles for AlexNet CNN Demo */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    font-weight: bold;
+}
+
+pre {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for prediction bars */
+.prediction-bar {
+    transition: width 1s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    h1.display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Image container */
+.img-container {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Code block styling */
+pre code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}

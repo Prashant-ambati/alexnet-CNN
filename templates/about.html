@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}AlexNet CNN Demo - About{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="display-4 mb-4 text-center">About This Project</h1>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">AlexNet: A Landmark in Deep Learning</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    This project implements a convolutional neural network (CNN) based on the AlexNet architecture for image classification. 
+                    The implementation is inspired by the landmark paper "ImageNet Classification with Deep Convolutional Neural Networks" 
+                    by Alex Krizhevsky, Ilya Sutskever, and Geoffrey E. Hinton (2012).
+                </p>
+                <p>
+                    AlexNet was a breakthrough in computer vision that demonstrated the power of deep learning for image classification. 
+                    It won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 by a significant margin, reducing the 
+                    top-5 error rate from 26% to 15.3%.
+                </p>
+                <h5 class="mt-4">Key Innovations of AlexNet:</h5>
+                <ul>
+                    <li>Use of ReLU activation functions instead of tanh</li>
+                    <li>Multiple GPUs for training</li>
+                    <li>Local response normalization</li>
+                    <li>Overlapping pooling</li>
+                    <li>Data augmentation techniques</li>
+                    <li>Dropout for regularization</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Project Implementation</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    This implementation includes:
+                </p>
+                <ul>
+                    <li>A full AlexNet architecture (adapted for smaller images)</li>
+                    <li>A simplified version with fewer parameters for faster training</li>
+                    <li>Training and evaluation on the CIFAR-10 dataset</li>
+                    <li>Web interface for interactive image classification</li>
+                </ul>
+                
+                <h5 class="mt-4">CIFAR-10 Dataset:</h5>
+                <p>
+                    The CIFAR-10 dataset consists of 60,000 32x32 color images in 10 classes, with 6,000 images per class. 
+                    The classes are: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, and truck.
+                </p>
+                
+                <h5 class="mt-4">Technical Details:</h5>
+                <ul>
+                    <li>Framework: PyTorch</li>
+                    <li>Web Interface: Flask</li>
+                    <li>Training: SGD optimizer with momentum and learning rate scheduling</li>
+                    <li>Regularization: Dropout and weight decay</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">How to Use</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>
+                        <strong>Upload an image:</strong> On the home page, upload an image containing one of the 10 classes 
+                        (plane, car, bird, cat, deer, dog, frog, horse, ship, truck).
+                    </li>
+                    <li>
+                        <strong>View predictions:</strong> The model will analyze the image and display its top 3 predictions 
+                        with confidence scores.
+                    </li>
+                    <li>
+                        <strong>Explore the model:</strong> The home page also shows the model architecture and performance metrics.
+                    </li>
+                </ol>
+                
+                <h5 class="mt-4">Running Locally:</h5>
+                <p>
+                    To run this project locally:
+                </p>
+                <ol>
+                    <li>Install the required packages: <code>pip install -r requirements.txt</code></li>
+                    <li>Train the model: <code>python main.py</code></li>
+                    <li>Start the web server: <code>python app.py</code></li>
+                    <li>Open a browser and navigate to <code>http://localhost:5000</code></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

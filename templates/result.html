@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}AlexNet CNN Demo - Classification Results{% endblock %}
+
+{% block extra_css %}
+<style>
+    .prediction-bar {
+        height: 30px;
+        transition: width 1s ease-in-out;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">Classification Results</h1>
+        <p class="lead">
+            The model has analyzed your image and made the following predictions.
+        </p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Uploaded Image</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ image_path }}" class="img-fluid rounded" style="max-height: 300px;" alt="Uploaded Image">
+            </div>
+        </div>
+        
+        <div class="d-grid mt-3">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Classify Another Image</a>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Predictions</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-3">
+                    <strong>Top prediction:</strong> {{ predictions[0].class }} ({{ "%.2f"|format(predictions[0].probability) }}%)
+                </div>
+                
+                {% for prediction in predictions %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ prediction.class }}</strong>
+                        <span>{{ "%.2f"|format(prediction.probability) }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar prediction-bar bg-success" role="progressbar" 
+                             style="width: 0%;" 
+                             data-target-width="{{ prediction.probability }}%">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="alert alert-secondary mt-4">
+                    <h6 class="alert-heading">How to interpret:</h6>
+                    <p class="mb-0">
+                        The model assigns a probability to each class. Higher probabilities indicate greater confidence in the prediction.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate the progress bars
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const bars = document.querySelectorAll('.prediction-bar');
+            bars.forEach(function(bar) {
+                bar.style.width = bar.getAttribute('data-target-width');
+            });
+        }, 300);
+    });
+</script>
+{% endblock %}
