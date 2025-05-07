@@ -119,4 +119,7 @@ def create_interface():
 
 # Create and launch the interface
 demo = create_interface()
-demo.launch()
+
+# For Hugging Face Spaces, we need to return the demo object
+if __name__ == "__main__":
+    demo.launch()
