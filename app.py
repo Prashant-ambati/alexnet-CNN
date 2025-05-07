@@ -3,25 +3,11 @@ import torch
 import numpy as np
 from PIL import Image
 import torchvision.transforms as transforms
-from flask import Flask, render_template, request, jsonify, url_for, redirect, flash
-from werkzeug.utils import secure_filename
-import io
-import base64
-import matplotlib
-matplotlib.use('Agg')  # Use non-interactive backend
+import gradio as gr
 import matplotlib.pyplot as plt
 
+# Import model definitions
 from model import AlexNet, SimplifiedAlexNet
-
-# Initialize Flask app
-app = Flask(__name__)
-app.secret_key = 'alexnet_demo_secret_key'
-app.config['UPLOAD_FOLDER'] = 'static/uploads'
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max upload
-app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
-
-# Create upload folder if it doesn't exist
-os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 # Global variables
 MODEL = None
@@ -52,13 +38,8 @@ def load_model(model_type='simplified', dataset='cifar10'):
     MODEL.to(DEVICE)
     MODEL.eval()
 
-# Check if file extension is allowed
-def allowed_file(filename):
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
-
 # Preprocess image for model input
-def preprocess_image(image_path):
+def preprocess_image(image):
     # Define the same transforms used for testing
     transform = transforms.Compose([
         transforms.Resize((32, 32)),
@@ -66,122 +47,76 @@ def preprocess_image(image_path):
         transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010))
     ])
     
-    # Open and transform the image
-    image = Image.open(image_path).convert('RGB')
+    # Convert to RGB and transform the image
+    if isinstance(image, np.ndarray):
+        image = Image.fromarray(image).convert('RGB')
+    else:
+        image = image.convert('RGB')
+        
     image_tensor = transform(image).unsqueeze(0)  # Add batch dimension
     
     return image_tensor
 
 # Make prediction
-def predict(image_tensor):
+def predict(image):
+    if image is None:
+        return {class_name: 0.0 for class_name in CLASSES}
+    
+    # Preprocess the image
+    image_tensor = preprocess_image(image)
+    
     with torch.no_grad():
         image_tensor = image_tensor.to(DEVICE)
         outputs = MODEL(image_tensor)
         probabilities = torch.nn.functional.softmax(outputs, dim=1)[0]
         
-        # Get top 3 predictions
-        top_probs, top_classes = torch.topk(probabilities, 3)
-        
-        results = []
-        for i in range(3):
-            results.append({
-                'class': CLASSES[top_classes[i].item()],
-                'probability': top_probs[i].item() * 100  # Convert to percentage
-            })
+        # Get predictions for all classes
+        results = {}
+        for i, class_name in enumerate(CLASSES):
+            results[class_name] = float(probabilities[i].item())
         
         return results
 
-# Generate model architecture visualization
-def generate_model_summary():
-    # Create a string representation of the model
-    model_str = str(MODEL)
+# Create Gradio interface
+def create_interface():
+    # Make sure directories exist
+    os.makedirs('results', exist_ok=True)
+    os.makedirs('examples', exist_ok=True)
     
-    # Count parameters
-    total_params = sum(p.numel() for p in MODEL.parameters())
-    trainable_params = sum(p.numel() for p in MODEL.parameters() if p.requires_grad)
-    
-    return model_str, total_params, trainable_params
-
-# Generate performance plot if available
-def generate_performance_plot():
-    # Check if results file exists
-    results_path = 'results/cifar10_simplified_results.png'
-    placeholder_path = 'static/results/placeholder_results.png'
-    
-    if os.path.exists(results_path):
-        return results_path
-    elif os.path.exists(placeholder_path):
-        return placeholder_path
-    else:
-        # If no placeholder exists, return None
-        return None
-
-# Routes
-@app.route('/')
-def index():
-    # Load model if not loaded
-    if MODEL is None:
-        load_model()
-    
-    # Get model summary
-    model_str, total_params, trainable_params = generate_model_summary()
-    
-    # Get performance plot if available
-    performance_plot = generate_performance_plot()
-    
-    return render_template('index.html', 
-                          model_summary=model_str,
-                          total_params=total_params,
-                          trainable_params=trainable_params,
-                          performance_plot=performance_plot)
-
-@app.route('/upload', methods=['POST'])
-def upload_file():
-    # Check if a file was uploaded
-    if 'file' not in request.files:
-        flash('No file part')
-        return redirect(request.url)
-    
-    file = request.files['file']
-    
-    # Check if file is empty
-    if file.filename == '':
-        flash('No selected file')
-        return redirect(request.url)
-    
-    # Check if file is allowed
-    if file and allowed_file(file.filename):
-        # Save the file
-        filename = secure_filename(file.filename)
-        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-        file.save(file_path)
-        
-        # Preprocess the image
-        image_tensor = preprocess_image(file_path)
-        
-        # Make prediction
-        predictions = predict(image_tensor)
-        
-        return render_template('result.html', 
-                              image_path=url_for('static', filename=f'uploads/{filename}'),
-                              predictions=predictions)
-    
-    flash('Invalid file type. Please upload a PNG, JPG, or JPEG image.')
-    return redirect(url_for('index'))
-
-@app.route('/about')
-def about():
-    return render_template('about.html')
-
-if __name__ == '__main__':
-    # Make sure the model is loaded
+    # Load the model
     load_model()
     
-    # Create results directory if it doesn't exist
-    os.makedirs('results', exist_ok=True)
+    # Get model info
+    model_info = f"""
+    <div>
+        <h3>Model Information</h3>
+        <p>This model is trained on the CIFAR-10 dataset and can classify images into 10 categories: 
+        plane, car, bird, cat, deer, dog, frog, horse, ship, and truck.</p>
+        
+        <h3>Model Architecture</h3>
+        <pre>{str(MODEL)}</pre>
+        
+        <h3>Model Parameters</h3>
+        <ul>
+            <li>Total parameters: {sum(p.numel() for p in MODEL.parameters()):,}</li>
+            <li>Trainable parameters: {sum(p.numel() for p in MODEL.parameters() if p.requires_grad):,}</li>
+        </ul>
+    </div>
+    """
     
-    # Get port from environment variable (for Render and other cloud platforms)
-    port = int(os.environ.get('PORT', 5000))
-    
-    # Run the app - bind to all IPs (0.0.0.0) for cloud deployment
-    app.run(host='0.0.0.0', port=port, debug=False)
+    # Create the interface
+    demo = gr.Interface(
+        fn=predict,
+        inputs=gr.Image(type="pil"),
+        outputs=gr.Label(num_top_classes=3),
+        title="AlexNet CNN Image Classifier",
+        description="Upload an image to classify it into one of the CIFAR-10 categories.",
+        article=model_info,
+        examples=[],
+        allow_flagging="never"
+    )
+    return demo
+
+# Create and launch the interface
+demo = create_interface()
+demo.launch()
