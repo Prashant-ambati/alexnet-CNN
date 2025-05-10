@@ -112,8 +112,12 @@ def create_interface():
         title="AlexNet CNN Image Classifier",
         description="Upload an image to classify it into one of the CIFAR-10 categories.",
         article=model_info,
-        examples=[],
-        allow_flagging="never"
+        examples=[
+            ["examples/airplane.jpg"],
+            ["examples/automobile.jpg"],
+            ["examples/cat.jpg"]
+        ],
+        flagging_mode="never"
     )
     return demo
 
@@ -122,4 +126,4 @@ demo = create_interface()
 
 # For Hugging Face Spaces, we need to return the demo object
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(share=True)

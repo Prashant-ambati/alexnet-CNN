@@ -7,3 +7,6 @@ sdk_version: 3.50.2
 app_file: app.py
 pinned: false
 license: mit
+duplicated_from: Prashant26am/alexnet-cnn-classifier
+hf_oauth: true
+requirements_file: requirements_hf.txt
