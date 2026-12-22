@@ -1,5 +1,13 @@
 # AlexNet CNN Implementation with Web Interface
 
+**[Try the interactive demo](https://prashant-ambati.github.io/alexnet-CNN/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Choose a local image to run the simplified CIFAR-10 classifier directly in your browser.
+
+The repository’s PyTorch checkpoint runs through four convolution layers and two dense layers in JavaScript. The initial geometric illustration is a test input. Scores are limited to ten classes. Images stay on this device.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 This project implements a convolutional neural network (CNN) based on the AlexNet architecture for image classification, with an interactive web interface for demonstration. The implementation is inspired by the landmark paper "ImageNet Classification with Deep Convolutional Neural Networks" by Alex Krizhevsky, Ilya Sutskever, and Geoffrey E. Hinton (2012).
 
 ## Project Overview
