@@ -101,7 +101,28 @@ function graph(arrays) {
 }
 $('#reset').onclick = () => location.reload()
 
-const weights = new Float32Array(await (await fetch('alex.f32')).arrayBuffer())
+async function loadWeights() {
+  const tools = document.querySelectorAll('#book button')
+  tools.forEach((b) => (b.disabled = true))
+  for (;;) {
+    out.textContent =
+      'Loading the 4.9 MiB classifier… Your photo stays on this device.'
+    try {
+      const response = await fetch('alex.f32')
+      if (!response.ok) throw Error()
+      const data = await response.arrayBuffer()
+      if (data.byteLength !== 5180200) throw Error()
+      tools.forEach((b) => (b.disabled = false))
+      return new Float32Array(data)
+    } catch {
+      out.textContent = 'The model could not be loaded. Check your connection. '
+      await new Promise((resolve) =>
+        button('Retry model download', resolve, out),
+      )
+    }
+  }
+}
+const weights = await loadWeights()
 const names = [
   'Airplane',
   'Automobile',
