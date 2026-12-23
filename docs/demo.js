@@ -136,12 +136,15 @@ $('#pic').onchange = async (e) => {
     out.textContent = 'Choose a valid JPEG, PNG or WebP image.'
   }
 }
+slider('exposure', 'Input brightness (%)', 100, 20, 200, 5)
 function render() {
   const pixels = ctx.getImageData(0, 0, 32, 32).data
   let x = Float32Array.from({ length: 3072 }, (_, i) => {
     const c = i >> 10
     return (
-      (pixels[(i % 1024) * 4 + c] / 255 - [0.4914, 0.4822, 0.4465][c]) /
+      (Math.min(255, (pixels[(i % 1024) * 4 + c] * num('exposure')) / 100) /
+        255 -
+        [0.4914, 0.4822, 0.4465][c]) /
       [0.2023, 0.1994, 0.201][c]
     )
   })
@@ -203,6 +206,10 @@ function render() {
   out.innerHTML =
     hero('Top class · 32 × 32 RGB', ranks[0][0]) +
     ranks.map(([k, v]) => bar(k, v, 100, v.toFixed(3) + '%')).join('')
+  out.innerHTML +=
+    '<p>Top two spread · ' +
+    (ranks[0][1] - ranks[1][1]).toFixed(2) +
+    ' percentage points</p><small>Preview shows the source before brightness adjustment.</small>'
 }
 
 render()

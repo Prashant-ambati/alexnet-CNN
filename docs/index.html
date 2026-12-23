@@ -219,9 +219,18 @@
       body {
         padding: 20px 4vw;
       }
+    }</style
+  ><link rel="stylesheet" href="studio.css" /><style>
+    body {
+      --tone: #7de3d3;
+      --size: 6.235294117647059vw;
     }
   </style>
   <header>
+    <a
+      href="https://prashant-ambati.github.io/Prashant-ambati/showcases/alexnet-image-lab/"
+      >PA / Showcase ↗</a
+    >
     <a href="https://prashant-ambati.github.io/Prashant-ambati/"
       >PA / Project index</a
     >
@@ -235,6 +244,19 @@
       your browser.
     </p>
   </article>
+  <div class="ticker" aria-hidden="true">
+    <span>
+      ✳ AlexNet image lab / Computer vision ✳ AlexNet image lab / Computer
+      vision ✳ AlexNet image lab / Computer vision ✳ AlexNet image lab /
+      Computer vision ✳ AlexNet image lab / Computer vision ✳ AlexNet image lab
+      / Computer vision ✳ AlexNet image lab / Computer vision ✳ AlexNet image
+      lab / Computer vision ✳ AlexNet image lab / Computer vision ✳ AlexNet
+      image lab / Computer vision ✳ AlexNet image lab / Computer vision ✳
+      AlexNet image lab / Computer vision ✳ AlexNet image lab / Computer vision
+      ✳ AlexNet image lab / Computer vision ✳ AlexNet image lab / Computer
+      vision ✳ AlexNet image lab / Computer vision
+    </span>
+  </div>
   <main>
     <aside>
       <div id="controls"></div>
@@ -242,9 +264,34 @@
     </aside>
     <section id="out" aria-live="polite"></section>
   </main>
+  <div id="book" data-app="alexnet-image-lab">
+    <div class="tools">
+      <h2>Run library</h2>
+      <input
+        id="labelRun"
+        placeholder="Run name"
+        maxlength="64"
+        aria-label="Run name"
+      /><button id="pin">Save snapshot</button
+      ><button id="portable">Export JSON</button
+      ><button id="spread">Run CSV</button
+      ><button id="loadRun">Import JSON</button
+      ><input type="file" hidden id="importRun" accept=".json" /><button
+        id="printRun"
+      >
+        Print
+      </button>
+    </div>
+    <span id="status" role="status"
+      >Compare saved reports below. Saved inputs and results stay in this
+      browser. Uploaded images are excluded.</span
+    >
+    <div id="saved"></div>
+  </div>
+  <script type="module" src="library.js"></script>
   <p id="note">
-    The repository’s PyTorch checkpoint runs through four convolution layers and two
-    dense layers in JavaScript. The initial geometric illustration is a test
+    The repository’s PyTorch checkpoint runs through four convolution layers and
+    two dense layers in JavaScript. The initial geometric illustration is a test
     input. Scores are limited to ten classes. Images stay on this device.
   </p>
   <footer>

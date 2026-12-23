@@ -1,6 +1,6 @@
 # AlexNet CNN Implementation with Web Interface
 
-**[Try the interactive demo](https://prashant-ambati.github.io/alexnet-CNN/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/alexnet-image-lab/) · **[Open live app](https://prashant-ambati.github.io/alexnet-CNN/)** · [App source](docs/demo.js) · No sign-in required
 
 Choose a local image to run the simplified CIFAR-10 classifier directly in your browser.
 
@@ -126,3 +126,6 @@ These results can also be viewed in the web interface.
 - Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. In Advances in neural information processing systems (pp. 1097-1105).
 - CIFAR-10 dataset: https://www.cs.toronto.edu/~kriz/cifar.html
 - MNIST dataset: http://yann.lecun.com/exdb/mnist/
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.
